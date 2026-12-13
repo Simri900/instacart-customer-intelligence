@@ -49,21 +49,30 @@ The dataset supports analysis of purchasing frequency, product popularity, reord
 
 ### 3. Power BI – Business Intelligence
 
-- Created a semantic model using Fabric Lakehouse tables.
-- Developed DAX measures and analytical report pages.
-- Built dashboards covering:
-  - Customer purchasing behaviour
-  - Product performance and reorder rates
-  - Department-level purchasing patterns
-- Configured RLS and OLS roles.
-- Published a Power BI App.
+- Created a semantic model using transformed Fabric Lakehouse tables.
+- Developed DAX measures for customer, product and reorder analysis.
+- Built a three-page Power BI report:
+  - Overview
+  - Product Analysis
+  - Customer Analysis
+- Analysed customer purchasing behaviour, product performance, reorder rates and department-level purchasing patterns.
+- Configured Row-Level Security (RLS) and Object-Level Security (OLS) roles.
+- Published the report through a Power BI App.
 
 ### 4. Azure DevOps – Project Management and Version Control
 
 - Created an Azure DevOps organisation and project.
-- Structured the project backlog using Epics, Issues and Tasks.
+- Structured the project backlog using Epics, Issues and Tasks in Azure Boards.
 - Created an Azure Repos Git repository.
-- Established the `main` branch and initial README.
+- Configured local Git version control and connected the repository to VS Code.
+- Added and version-controlled six SQL scripts covering data import, indexing, advanced analytics, market basket analysis, stored procedures and data quality checks.
+- Committed and pushed project files to the `main` branch.
+
+## Project Status
+
+The SQL Server database and analytical queries, Microsoft Fabric data engineering pipeline, Power BI semantic model and reports, and Azure DevOps project and repository have been developed.
+
+RLS and OLS roles have been configured, with consumer-level security validation still pending. Further project validation and documentation activities remain ongoing.
 
 ## Business Objectives
 
@@ -77,7 +86,4 @@ The dataset supports analysis of purchasing frequency, product popularity, reord
 
 The source dataset does not contain product prices, revenue or profit information. Therefore, the analysis focuses on purchase volumes, reorder behaviour and product associations rather than financial performance.
 
-## Project Status
-
-The SQL Server, Microsoft Fabric and Power BI implementation has been developed. Azure DevOps repository setup and project validation activities are being documented as part of the ongoing project.
 
