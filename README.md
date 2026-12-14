@@ -101,3 +101,31 @@ The source dataset does not contain product prices, revenue or profit informatio
 
 **Known limitations:** Azure DevOps Test Plans was not available under the current licence. RLS and OLS consumer-level testing requires a separate non-admin account.
 
+
+## Power BI Report Preview
+
+The project includes a three-page interactive Power BI report built using Microsoft Fabric and Power BI.
+
+### 1. Overview
+
+Provides a high-level view of customer activity, product purchases, department performance and reorder behaviour.
+
+![Instacart Customer Intelligence - Overview](screenshots/overview.png)
+
+### 2. Product Analysis
+
+Explores the most purchased products, product reorder rates and the relationship between purchase volume and reorder behaviour.
+
+![Instacart Customer Intelligence - Product Analysis](screenshots/product-analysis.png)
+
+### 3. Customer Analysis
+
+Examines customer order frequency, customer distribution by order count and average days between orders.
+
+![Instacart Customer Intelligence - Customer Analysis](screenshots/customer-analysis.png)
+
+### Live Power BI App
+
+[Open Instacart Customer Analytics in Microsoft Fabric](https://app.fabric.microsoft.com/Redirect?action=OpenApp&appId=9adc4d6e-8c57-4546-8acf-be86f422949c&ctid=12b4fbf9-dea8-4490-bede-9cc40309ad61&experience=fabric-developer)
+
+**Note:** Access to the live report requires Microsoft sign-in and appropriate permissions. Screenshots above are available for public viewing.
