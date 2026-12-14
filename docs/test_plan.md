@@ -132,6 +132,7 @@ Seven Power BI measures were independently validated against SQL aggregations ex
 | PBI-12 | Average Days Between Orders | 15.448686 | 15.45 days | Pass |
 | PBI-13 | Total Reorders | 19,955,360 | 20M | Pass |
 | PBI-14 | Average Product Reorder Rate | 36.844365% | 36.84% | Pass |
+| PBI-15 | Pass | Selecting a department bar updated other report visuals. | Verified cross-filtering on the Overview page. |
 
 **Validation notes:**
 
