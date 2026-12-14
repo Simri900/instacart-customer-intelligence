@@ -90,14 +90,14 @@ Use the following statuses:
 
 | Test ID | Status | Actual Result | Evidence / Notes |
 |---|---|---|---|
-| SQL-01 | Not Run | Pending | |
-| SQL-02 | Not Run | Pending | |
-| SQL-03 | Not Run | Pending | |
-| SQL-04 | Not Run | Pending | |
-| SQL-05 | Not Run | Pending | |
-| SQL-06 | Not Run | Pending | |
-| SQL-07 | Not Run | Pending | |
-| SQL-08 | Not Run | Pending | |
+| SQL-01 | Pass | All six raw table counts matched expected values (37,344,032 total records). | Validated in SSMS against InstacartAnalytics. |
+| SQL-02 | Pass | All four reporting views executed successfully and returned records. | All four reporting views executed successfully. Product view reconciliation identified eight products present only in training transactions (nine purchases, zero prior purchases and zero reorders). Difference is expected due to source coverage; no data correction required.|
+| SQL-03 | Pass | 206,209 distinct customers and 206,209 view rows; minimum orders 4, maximum orders 100; average days between orders 15.4487. | Validated customer view metrics in SSMS; average matches Power BI measure. |
+| SQL-04 | Pass | Independently recalculated purchase counts, reorder counts and reorder rates for 20 sampled products. All 20 matched the reporting view. | SSMS validation against combined prior and training transactions; sample of 20 products. |
+| SQL-05 | Pass | All 134 department-and-aisle combinations matched independently calculated purchase counts, distinct product counts and reorder counts. Zero mismatches. | Validated against combined prior and training transactions in SSMS. |
+| SQL-06 | Pass | Verified 5,711,806 distinct product pairs. The highest-frequency pair was Bag of Organic Bananas and Organic Strawberries, with 3,074 co-occurrences. Large Lemon and Organic Avocado had 1,349 co-occurrences. | Validated against analytics.product_pair_frequency in SSMS. |
+| SQL-07 | Pass | Both stored procedures executed successfully. Customer summary returned results for UserID 1; department procedure returned the requested top 10 products for DepartmentID 1. | Executed in SSMS with valid parameters. |
+| SQL-08 | Pass | All six implemented data quality checks returned zero issues: duplicate order IDs, missing product names, invalid product references, invalid order references, invalid reorder values and missing user IDs. | Executed 06_data_quality_checks.sql successfully in SSMS. Reference and reorder checks cover prior transactions only. | |
 | FAB-01 | Pass | Gateway connection available | |
 | FAB-02 | Pass | Dataflow execution succeeded | |
 | FAB-03 | Pass | Four Lakehouse tables created | |
