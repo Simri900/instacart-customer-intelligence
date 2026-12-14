@@ -87,3 +87,17 @@ RLS and OLS roles have been configured, with consumer-level security validation 
 The source dataset does not contain product prices, revenue or profit information. Therefore, the analysis focuses on purchase volumes, reorder behaviour and product associations rather than financial performance.
 
 
+### Validation Status
+
+- SQL Server analytical queries, stored procedures and data quality checks executed successfully.
+- Fabric Dataflow Gen2 and ETL pipeline executed successfully.
+- Lakehouse row counts reconciled with SQL Server source views across all four analytical tables.
+- Seven Power BI DAX measures independently validated against Lakehouse SQL aggregations.
+- Power BI cross-filtering tested successfully on the Overview page.
+- Power BI App published and verified.
+- RLS and OLS roles configured; consumer-level security testing remains pending.
+- Azure Boards backlog and Azure Repos version control implemented.
+- Test scenarios and execution evidence maintained in `docs/test_plan.md`.
+
+**Known limitations:** Azure DevOps Test Plans was not available under the current licence. RLS and OLS consumer-level testing requires a separate non-admin account.
+
