@@ -118,14 +118,42 @@ Use the following statuses:
 
 **Execution record qualification:** Existing Pass entries record implementation or configuration checks already observed during project development. They do not imply that every underlying calculation or security behaviour has undergone independent end-to-end testing.
 
-## 6. Testing Limitations
+
+## 6. Independent Power BI Measure Validation
+
+Seven Power BI measures were independently validated against SQL aggregations executed on the corresponding Fabric Lakehouse tables.
+
+| Test ID | Measure | Lakehouse SQL Result | Power BI Display | Status |
+|---|---|---:|---:|---|
+| PBI-08 | Total Customers | 206,209 | 206K | Pass |
+| PBI-09 | Average Orders per Customer | 16.590367 | 16.59 | Pass |
+| PBI-10 | Total Products | 49,677 | 50K | Pass |
+| PBI-11 | Overall Product Reorder Rate | 59.01% | 59.01% | Pass |
+| PBI-12 | Average Days Between Orders | 15.448686 | 15.45 days | Pass |
+| PBI-13 | Total Reorders | 19,955,360 | 20M | Pass |
+| PBI-14 | Average Product Reorder Rate | 36.844365% | 36.84% | Pass |
+
+**Validation notes:**
+
+- Customer and product counts were validated using distinct counts.
+- Average customer metrics were validated using SQL AVG() aggregations.
+- Overall Product Reorder Rate was validated using aggregate reorder counts divided by aggregate purchases.
+- Average Product Reorder Rate was validated using the average of individual product reorder rates.
+- Total Reorders was validated using SUM(reorder_count).
+
+**Calculation distinction:** Overall Product Reorder Rate (59.01%) is a weighted aggregate across purchases, whereas Average Product Reorder Rate (36.84%) is the unweighted average of individual product reorder rates.
+
+**Execution qualification:** These checks independently validate the seven listed measures against Lakehouse SQL calculations. They do not establish that every report visual, filter interaction, or security role has undergone independent end-to-end testing.
+
+
+## 7. Testing Limitations
 
 - Azure DevOps Test Plans is not available under the current limited licence.
 - Test cases are documented and tracked in this repository rather than executed through Azure Test Plans.
 - RLS and OLS consumer-level validation requires a separate non-admin test account.
 - SQL test scenarios must be executed and their actual results recorded before being marked Pass.
 
-## 7. Conclusion
+## 8. Conclusion
 
 This test plan establishes a structured approach to validating the Instacart Customer Intelligence analytics solution across SQL Server, Microsoft Fabric and Power BI.
 
