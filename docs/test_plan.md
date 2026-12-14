@@ -100,7 +100,7 @@ Use the following statuses:
 | SQL-08 | Pass | All six implemented data quality checks returned zero issues: duplicate order IDs, missing product names, invalid product references, invalid order references, invalid reorder values and missing user IDs. | Executed 06_data_quality_checks.sql successfully in SSMS. Reference and reorder checks cover prior transactions only. | |
 | FAB-01 | Pass | Gateway connection available | |
 | FAB-02 | Pass | Dataflow execution succeeded | |
-| FAB-03 | Pass | Four Lakehouse tables created | |
+| FAB-03 | Pass | All four Lakehouse tables contain the same number of rows as their SQL Server source views: 206,209; 134; 49,677; 49,685 respectively. | Verified using Spark SQL COUNT(*) queries in LH_Instacart. |
 | FAB-04 | Pass | Four table schemas inspected | |
 | FAB-05 | Pass | Pipeline execution succeeded | |
 | FAB-06 | Pass | Four semantic model tables available | |
